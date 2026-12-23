@@ -103,7 +103,7 @@ When creating or patching Haft skills, write to the appropriate GitHub repo dire
 ### Merge only when all are true
 - PR maps cleanly to one real Haft card
 - diff matches the card scope
-- required checks are green or you have an explicit verified reason a failing check is unrelated
+- all required checks are green. If a failure appears unrelated, verify the cause and rerun the failed required check on the same head; unrelatedness is not a merge waiver
 - no unresolved conflict state
 - no elevated-risk runtime/auth/credential surprise in the diff
 
@@ -171,6 +171,7 @@ python3 <scripts-dir>/haft_ready_worktree_card.py validate <task_id>
 The reviewer's job is code quality. CI status is the merge gate's job. When sweeping PRs:
 
 - A PR with an APPROVE review and red CI is **review-done, CI-blocked** — do not ask the reviewer to re-review or withhold approval because CI is failing
+- When the failure is credibly unrelated, rerun the failed required job on the current reviewed head and keep the PR blocked until the required checks pass; an explanation of the failure does not replace a green check
 - A PR with clean CI but no review is **CI-done, review-blocked** — the merge gate waits for a formal non-author APPROVE
 - Do not submit COMMENTED reviews to express CI concern — that conflates two separate gates and creates unnecessary round trips
 - CI-intake consumer `10bd9a4ea192` handles CI failure dispatch; the reviewer handles code quality
