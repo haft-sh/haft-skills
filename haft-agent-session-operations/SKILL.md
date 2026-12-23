@@ -121,7 +121,7 @@ SESSION_ID=agent-session_example
   --runner hermes \
   --instruction "Update today's Daily Note with the approved summary."
 
-`turn` requires an explicit runner selector (`hermes`, `codex`, or `claude-code`). Verify the chosen runner is available before treating a turn failure as an authorization or document-editing failure.
+`turn` requires an explicit runner selector (`hermes`, `codex`, or `claude-code`). Before starting an edit session, run `haft agent-session integrations --json` (or `doctor` for deeper diagnosis) and select only an installed/available runner; this avoids creating a proposal session that cannot be edited locally. If no runner is available, stop before any alternate write path, report the setup blocker, and leave the canonical document unchanged. Verify the chosen runner is available before treating a turn failure as an authorization or document-editing failure.
 
 "$HAFT" --json agent-session preview "$SESSION_ID" --remote dev
 "$HAFT" --json agent-session diff "$SESSION_ID" --remote dev
